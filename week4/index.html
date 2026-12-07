@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTOCOL40 · Week 4 · Leptine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0d0d0d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:flex}
+#stage>section:not(.on) .rise{animation:none}
+p,h1,h2,h3{margin:0}
+#hud{position:fixed;right:16px;bottom:12px;font:14px 'Inter Tight',Arial,sans-serif;color:#888;opacity:0;transition:opacity .4s;pointer-events:none}
+body.show-hud #hud{opacity:1}
+
+section {
+  font-family: 'Inter Tight', Arial, sans-serif;
+  padding: 128px 128px 160px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: #1a1a1a; color: #faf9eb; }
+section.light { background: #faf9eb; color: #1a1a1a; }
+section.red { background: #d0312d; color: #faf9eb; }
+section.center { justify-content: center; }
+section.cover { padding: 128px; justify-content: center; gap: 24px; }
+
+.eyebrow { font-size: 24px; letter-spacing: 4px; text-transform: uppercase; }
+.dark .eyebrow { color: #a9a89d; }
+.light .eyebrow { color: #6b6a60; }
+.red .eyebrow { color: #f6dcd9; }
+
+.hero { font-size: 180px; font-weight: 800; text-transform: uppercase; letter-spacing: -6px; line-height: 0.9; }
+.title { font-size: 96px; font-weight: 800; text-transform: uppercase; letter-spacing: -3px; line-height: 0.95; }
+.title-s { font-size: 72px; font-weight: 800; text-transform: uppercase; letter-spacing: -2px; line-height: 0.95; }
+.lead { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-size: 56px; line-height: 1.2; }
+.dark .lead { color: #c9c8bc; }
+.light .lead { color: #4a4944; }
+.body { font-size: 34px; line-height: 1.4; }
+.dark .body { color: #c9c8bc; }
+.light .body { color: #4a4944; }
+.acc { color: #d0312d; }
+
+.big { font-size: 240px; font-weight: 800; letter-spacing: -10px; line-height: 0.85; color: #d0312d; white-space: nowrap; }
+.split { display: flex; gap: 80px; align-items: center; }
+.split-text { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+.rows { display: flex; flex-direction: column; }
+.r { display: flex; gap: 48px; padding: 28px 0; align-items: baseline; border-top: 1px solid #3d3c38; }
+.light .r { border-top: 1px solid #d8d6c8; }
+.r-last { border-bottom: 1px solid #3d3c38; }
+.light .r-last { border-bottom: 1px solid #d8d6c8; }
+.r-head { width: 520px; font-size: 40px; font-weight: 700; text-transform: uppercase; letter-spacing: -1px; }
+.r-num { width: 120px; font-size: 40px; font-weight: 800; color: #d0312d; }
+.r-text { flex: 1; font-size: 32px; line-height: 1.4; }
+.dark .r-text { color: #c9c8bc; }
+.light .r-text { color: #4a4944; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.card { padding: 48px; border-radius: 24px; display: flex; flex-direction: column; gap: 20px; }
+.dark .card { background: #262522; }
+.light .card { background: #efedde; }
+.card-head { font-size: 44px; font-weight: 800; text-transform: uppercase; letter-spacing: -1px; line-height: 1; }
+.card-text { font-size: 32px; line-height: 1.4; }
+.dark .card-text { color: #c9c8bc; }
+.light .card-text { color: #4a4944; }
+
+.micro-table { font-size: 30px; color: #c9c8bc; }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1000px; font-size: 24px; }
+.dark .footer { color: #a9a89d; }
+.light .footer { color: #6b6a60; }
+.red .footer { color: #f6dcd9; }
+.cover-num { position: absolute; right: 128px; bottom: 128px; width: 640px; font-size: 360px; font-weight: 800; letter-spacing: -16px; line-height: 0.8; text-align: right; color: #d0312d; }
+
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+
+
+.rows.tight .r{padding:18px 0;gap:40px}
+.rows.tight .r-num{width:80px;font-size:34px}
+.rows.tight .r-text{font-size:32px;line-height:1.3}
+.red .r-num{color:#1a1a1a}
+.red .r,.red .r-last{border-color:rgba(250,249,235,.35)}
+.red .r-text{color:#faf9eb}
+.red .acc{color:#1a1a1a}
+.take{font-family:'Instrument Serif','Times New Roman',serif;font-style:italic;font-size:48px;line-height:1.2;margin-top:auto}
+.light .take{color:#1a1a1a}
+.cards .card-text{font-size:38px;line-height:1.45}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tile{padding:40px;border-radius:24px;font-size:38px;font-weight:700;line-height:1.2;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+.dark .tile{background:#262522}
+.red .tile{background:rgba(26,26,26,.22)}
+.big3 .tile{font-size:32px;font-weight:500;min-height:300px;justify-content:flex-start}
+.tnum{font-size:80px;font-weight:800;letter-spacing:-3px;line-height:1}
+
+.flow{display:flex;align-items:stretch;gap:20px}
+.step{flex:1;padding:32px;border-radius:24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.dark .step{background:#262522}.light .step{background:#efedde}.red .step{background:rgba(26,26,26,.22)}
+.sh{font-size:34px;font-weight:800;line-height:1.1}
+.ss{font-size:26px;line-height:1.3;opacity:.8}
+.arr{align-self:center;font-size:48px;font-weight:800;color:#d0312d}.red .arr{color:#1a1a1a}
+.gauges{display:flex;gap:160px;justify-content:center}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:16px}
+.glabel{font-size:34px;font-weight:700}
+.cards.c3{grid-template-columns:repeat(3,1fr)}.cards.c3 .card-text{font-size:30px}
+.note{font-size:26px;line-height:1.4;opacity:.75;max-width:1500px}
+.th{font-size:38px;font-weight:800;line-height:1.1}.tg{font-weight:700}
+.big3 .tnum{font-size:64px}.tiles.two{grid-template-columns:repeat(2,1fr)}
+.red .take .acc{color:#1a1a1a}
+</style></head><body>
+<div id="stage">
+<section class="dark cover"><p class="eyebrow">PROTOCOL40 · Week 4 · Masterclass</p><h1 class="hero">Leptine</h1><p class="lead" style="max-width:1000px">Jouw interne brandstofmeter.</p><p class="cover-num">04</p></section>
+<section class="dark"><p class="eyebrow">Herken je dit?</p><h2 class="title-s">Is het werkelijk een gebrek aan wilskracht?</h2><div class="rows tight rise" style="--i:1"><div class="r"><p class="r-num">01</p><p class="r-text">Steeds opnieuw trek hebben, ook na een maaltijd.</p></div><div class="r"><p class="r-num">02</p><p class="r-text">Cravings in de middag en avond; nauwelijks verzadiging ervaren.</p></div><div class="r"><p class="r-num">03</p><p class="r-text">Moeite met afvallen of na ieder dieet weer aankomen.</p></div><div class="r r-last"><p class="r-num">04</p><p class="r-text">Weinig energie ervaren ondanks voldoende lichaamsvet.</p></div></div><p class="take rise" style="--i:2">Wat als je voldoende brandstof hebt, maar je hersenen <span class="acc">die informatie niet goed ontvangen?</span></p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="light"><p class="eyebrow">De basis</p><h2 class="title-s">Leptine als interne brandstofmeter</h2><p class="body rise" style="--i:1;max-width:1500px">Vetweefsel is een hormonaal actief orgaan. Vetcellen produceren leptine, dat via de bloedbaan informatie over energiereserves doorgeeft aan de hypothalamus.</p><div class="flow rise" style="--i:1"><div class="step"><p class="sh">Vetcellen</p><p class="ss">maken leptine</p></div><span class="arr">→</span><div class="step"><p class="sh">Bloedbaan</p><p class="ss">vervoert het signaal</p></div><span class="arr">→</span><div class="step"><p class="sh">Hypothalamus</p><p class="ss">het regelcentrum</p></div></div><p class="body rise" style="--i:3;max-width:1500px">Dit regelcentrum is betrokken bij eetlust, temperatuur, hormonen, voortplanting en energieverbruik.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="dark"><p class="eyebrow">De meter</p><h2 class="title-s">Hoeveel brandstof is er?</h2><div class="gauges rise" style="--i:1"><div class="gauge"><svg viewBox="0 0 300 175" width="420"><path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#d0312d" stroke-width="26" pathLength="300" stroke-dasharray="100 300"/><path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#a9a89d" stroke-width="26" pathLength="300" stroke-dasharray="0 100 100 300"/><path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#faf9eb" stroke-width="26" pathLength="300" stroke-dasharray="0 200 100 300"/><line x1="150" y1="150" x2="55" y2="150" stroke="#faf9eb" stroke-width="9" stroke-linecap="round" transform="rotate(30 150 150)"/><circle cx="150" cy="150" r="12" fill="#faf9eb"/></svg><p class="glabel">Weinig reserves</p></div><div class="gauge"><svg viewBox="0 0 300 175" width="420"><path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#d0312d" stroke-width="26" pathLength="300" stroke-dasharray="100 300"/><path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#a9a89d" stroke-width="26" pathLength="300" stroke-dasharray="0 100 100 300"/><path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#faf9eb" stroke-width="26" pathLength="300" stroke-dasharray="0 200 100 300"/><line x1="150" y1="150" x2="55" y2="150" stroke="#faf9eb" stroke-width="9" stroke-linecap="round" transform="rotate(150 150 150)"/><circle cx="150" cy="150" r="12" fill="#faf9eb"/></svg><p class="glabel">Voldoende reserves</p></div></div><p class="body rise" style="--i:2;max-width:1500px">Bij weinig beschikbare energie kan het lichaam meer honger ervaren en energie besparen. Een passend leptinesignaal ondersteunt de regulatie van eetlust en andere lichaamsfuncties.</p><p class="take rise" style="--i:3">Leptine vertelt je hersenen hoeveel brandstof je lichaam <span class="acc">op voorraad</span> heeft.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="red"><p class="eyebrow">Als het signaal niet aankomt</p><h2 class="title-s">Leptineresistentie</h2><p class="body rise" style="--i:1;max-width:1500px">Vaak is er voldoende of veel leptine aanwezig, maar reageren de hersenen minder goed op het signaal. Dit kan bijdragen aan verhoogde eetlust, verminderde verzadiging en moeite met gewichtsregulatie.</p><div class="flow rise" style="--i:1"><div class="step"><p class="sh">Voldoende vetreserves</p><p class="ss">Veel leptine beschikbaar</p></div><span class="arr">→</span><div class="step"><p class="sh">Verminderde signaalrespons</p><p class="ss">De hersenen reageren minder goed</p></div><span class="arr">→</span><div class="step"><p class="sh">Eetlust kan verhoogd blijven</p><p class="ss">Ondanks ruime energiereserves</p></div></div><p class="take rise" style="--i:3">Een volle tank, maar een verstoorde brandstofmeter.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="dark"><p class="eyebrow">De brug naar bioritme</p><h2 class="title-s">Licht als fundament van je energiehuishouding</h2><p class="body rise" style="--i:1;max-width:1500px">Licht geeft informatie over tijd. Leptine heeft een dag- en nachtritme. Ochtendlicht helpt de biologische klok afstemmen; fel avondlicht kan melatonine en slaap verstoren. Slaap en timing beïnvloeden eetlust en stofwisseling.</p><div class="flow rise" style="--i:1"><div class="step"><p class="sh">Licht en donker</p><p class="ss">Informatie uit de omgeving</p></div><span class="arr">→</span><div class="step"><p class="sh">Biologische klok</p><p class="ss">Timing van lichaamsprocessen</p></div><span class="arr">→</span><div class="step"><p class="sh">Hormonale signalering</p><p class="ss">O.a. cortisol, melatonine en leptine</p></div><span class="arr">→</span><div class="step"><p class="sh">Energieregulatie</p><p class="ss">Eetlust, stofwisseling en herstel</p></div></div><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="light"><p class="eyebrow">Licht en energie</p><h2 class="title-s">Mitochondriën</h2><p class="body rise" style="--i:1;max-width:1500px">Mitochondriën zetten energie uit voeding om in ATP. Kruse legt nadruk op de relatie tussen lichtomgeving, hypothalamus en mitochondriën.</p><p class="body rise" style="--i:2;max-width:1500px">Zijn visie dat licht een primaire oorzaak van leptineresistentie is, blijft een hypothese.</p><p class="take rise" style="--i:3">Voeding levert <span class="acc">brandstof</span>. Licht helpt biologische processen <span class="acc">in de tijd</span> te organiseren.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="dark"><p class="eyebrow">Voeding als informatie</p><h2 class="title-s">Eiwitten en vetten</h2><div class="cards c3 rise" style="--i:1"><div class="card"><p class="card-head"><span class="acc">Eiwitten</span></p><p class="card-text">Leveren aminozuren voor herstel, spiermassa en enzymen. Eiwitrijke maaltijden ondersteunen verzadiging en kunnen de behoefte aan tussendoortjes verminderen.</p></div><div class="card"><p class="card-head"><span class="acc">Vetten</span></p><p class="card-text">Leveren energie, essentiële vetzuren en bouwstoffen voor celmembranen. Kruse benadrukt DHA (omega 3) en kiest o.a. voor vis, eieren en zeevruchten.</p></div><div class="card"><p class="card-head"><span class="acc">Timing</span></p><p class="card-text">Voeding geeft tijdsignalen aan biologische klokken. Kruse adviseert een vroeg, voedzaam ontbijt en minder vaak snacken.</p></div></div><p class="take rise" style="--i:2">Niet alleen <span class="acc">wat</span> je eet, maar ook <span class="acc">wanneer</span> je eet, doet ertoe.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="light"><p class="eyebrow">Afvallen en aankomen</p><h2 class="title-s">Je lichaam past zich aan</h2><p class="body rise" style="--i:1;max-width:1500px">Bij een energietekort en gewichtsverlies daalt leptine doorgaans. Het lichaam kan reageren met meer eetlust en een lager energieverbruik.</p><div class="flow rise" style="--i:1"><div class="step"><p class="sh">Calorietekort en gewichtsverlies</p><p class="ss">Leptine daalt</p></div><span class="arr">→</span><div class="step"><p class="sh">Biologische aanpassing</p><p class="ss">Meer honger en lager energieverbruik</p></div><span class="arr">→</span><div class="step"><p class="sh">Gewicht behouden wordt moeilijker</p><p class="ss">Geen kwestie van wilskracht alleen</p></div></div><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="dark"><p class="eyebrow">Twee verschillende situaties</p><h2 class="title-s">Laag leptine of leptineresistentie?</h2><div class="cards rise" style="--i:1"><div class="card"><p class="card-head">Laag leptine</p><p class="card-text">Bijvoorbeeld bij ondervoeding of gewichtsverlies.</p></div><div class="card"><p class="card-head"><span class="acc">Leptineresistentie</span></p><p class="card-text">Vaak veel leptine, maar een verminderde reactie op het signaal.</p></div></div><p class="body rise" style="--i:2;max-width:1500px">Beide situaties vragen niet automatisch dezelfde aanpak.</p><p class="take rise" style="--i:3">Je lichaam bewaakt zijn energiereserves, <span class="acc">niet jouw streefgewicht.</span></p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="red"><p class="eyebrow">Leptine en cravings</p><h2 class="title-s">Honger is een signaal</h2><p class="body rise" style="--i:1;max-width:1500px">Leptine is betrokken bij de langetermijnregulatie van eetlust en voedselbeloning. Slaaptekort, stress, onvoldoende voeding en verstoorde eetlustregulatie kunnen de behoefte aan energierijke voeding versterken.</p><p class="body rise" style="--i:2;max-width:1500px">Het doel is niet iedere craving te onderdrukken, maar te kijken naar de omstandigheden waarin die ontstaat.</p><p class="take rise" style="--i:3">Honger en cravings zijn biologische signalen, geen karaktereigenschappen.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="dark"><p class="eyebrow">Herkenningspunten</p><h2 class="title-s">Red flags van mogelijke leptineontregeling</h2><div class="rows tight rise" style="--i:1"><div class="r"><p class="r-num">01</p><p class="r-text">Voortdurend honger hebben of nauwelijks verzadiging ervaren.</p></div><div class="r"><p class="r-num">02</p><p class="r-text">Sterke behoefte aan suiker, koolhydraten of tussendoortjes.</p></div><div class="r"><p class="r-num">03</p><p class="r-text">Constant bezig zijn met eten.</p></div><div class="r"><p class="r-num">04</p><p class="r-text">Moeite met gewichtsverlies behouden; herhaaldelijk afvallen en aankomen.</p></div><div class="r"><p class="r-num">05</p><p class="r-text">Overgewicht in combinatie met metabole problemen.</p></div><div class="r r-last"><p class="r-num">06</p><p class="r-text">Weinig energie, slechte slaap of vermoeid wakker worden.</p></div></div><p class="note rise" style="--i:2">Geen diagnostische checklist. De klachten kunnen meerdere oorzaken hebben en bewijzen geen leptineresistentie.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="light"><p class="eyebrow">Praktisch</p><h2 class="title-s">Het leptineprotocol</h2><div class="rows tight rise" style="--i:1"><div class="r"><p class="r-num">01</p><p class="r-text">Begin de dag met natuurlijk licht zodra dit beschikbaar is.</p></div><div class="r"><p class="r-num">02</p><p class="r-text">Eet een eiwit- en vetrijk ontbijt. Kruse adviseert binnen 30 minuten na ontwaken, met 50–75 gram eiwit.</p></div><div class="r"><p class="r-num">03</p><p class="r-text">Eet volwaardige maaltijden: drie maaltijden per dag en minder snacken.</p></div><div class="r"><p class="r-num">04</p><p class="r-text">Kruse adviseert vier tot vijf uur tussen avondmaaltijd en bedtijd.</p></div><div class="r r-last"><p class="r-num">05</p><p class="r-text">Dim avondlicht en zorg voor voldoende slaap.</p></div></div><p class="note rise" style="--i:2">De Leptin Reset van Jack Kruse. Hoeveelheden en timing zijn zijn aanbevelingen, geen bewezen universele voorwaarden.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="dark"><p class="eyebrow">Praktisch</p><h2 class="title-s">Het leptineontbijt</h2><div class="tiles big3 rise" style="--i:1"><div class="tile"><p class="tnum">01</p><p class="th">Eieren, gehakt en avocado</p><p>3 eieren, 150 g bereid rundergehakt en een halve avocado.</p><p class="acc tg">± 55–60 g eiwit</p></div><div class="tile"><p class="tnum">02</p><p class="th">Zalm en eieren</p><p>200 g bereide zalm en 2 eieren.</p><p class="acc tg">± 55–60 g eiwit</p></div><div class="tile"><p class="tnum">03</p><p class="th">Biefstuk en eieren</p><p>150 g bereide biefstuk en 3 eieren.</p><p class="acc tg">± 55–60 g eiwit</p></div></div><p class="note rise" style="--i:2">Indicatieve hoeveelheden. Kies een voedzaam ontbijt passend bij je eigen energiebehoefte. Forceer geen grote porties en negeer echte honger niet.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="red"><p class="eyebrow">Deze week</p><h2 class="title-s">Challenge: zeven dagen</h2><div class="tiles big3 two rise" style="--i:1"><div class="tile"><p class="tnum">Licht</p><p>Begin elke dag met ochtendlicht.</p></div><div class="tile"><p class="tnum">Ontbijt</p><p>Eet een eiwit- en vetrijk ontbijt.</p></div></div><p class="take rise" style="--i:2">Observeer: honger, cravings, verzadiging, energie, behoefte aan tussendoortjes en slaapkwaliteit.</p><p class="footer">PROTOCOL40 · Week 4 · Leptine</p></section>
+<section class="dark center"><h2 class="title">Brandstof <span class="acc">én</span> informatie</h2><p class="lead rise" style="--i:1;font-size:64px;color:#faf9eb;max-width:1500px">“Je lichaam heeft niet alleen brandstof nodig. Het heeft ook informatie nodig om die brandstof te reguleren.”</p><p class="note rise" style="--i:2">Achtergrond: Jack Kruse – My Leptin Prescription en The Leptin Rx: FAQs. Geïnspireerd op zijn visie, met reguliere fysiologie als basis.</p><p class="footer">PROTOCOL<span class="acc">40</span> · 7 t/m 13 december</p></section>
+</div>
+<div id="hud"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage'),hud=document.getElementById('hud');
+let i=0,t;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+ history.replaceState(null,'','#'+(i+1));hud.textContent=(i+1)+' / '+S.length+'   ←  →  ·  F = volledig scherm';
+ document.body.classList.add('show-hud');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('show-hud'),1800);}
+addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(i+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(i-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>go(e.clientX>innerWidth/3?i+1:i-1));
+addEventListener('resize',fit);
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
