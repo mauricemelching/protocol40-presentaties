@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTOCOL40 · Week 5 · Held en saboteur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0d0d0d;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:flex}
+#stage>section:not(.on) .rise{animation:none}
+p,h1,h2,h3{margin:0}
+#hud{position:fixed;right:16px;bottom:12px;font:14px 'Inter Tight',Arial,sans-serif;color:#888;opacity:0;transition:opacity .4s;pointer-events:none}
+body.show-hud #hud{opacity:1}
+
+section {
+  font-family: 'Inter Tight', Arial, sans-serif;
+  padding: 128px 128px 160px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: #1a1a1a; color: #faf9eb; }
+section.light { background: #faf9eb; color: #1a1a1a; }
+section.red { background: #d0312d; color: #faf9eb; }
+section.center { justify-content: center; }
+section.cover { padding: 128px; justify-content: center; gap: 24px; }
+
+.eyebrow { font-size: 24px; letter-spacing: 4px; text-transform: uppercase; }
+.dark .eyebrow { color: #a9a89d; }
+.light .eyebrow { color: #6b6a60; }
+.red .eyebrow { color: #f6dcd9; }
+
+.hero { font-size: 180px; font-weight: 800; text-transform: uppercase; letter-spacing: -6px; line-height: 0.9; }
+.title { font-size: 96px; font-weight: 800; text-transform: uppercase; letter-spacing: -3px; line-height: 0.95; }
+.title-s { font-size: 72px; font-weight: 800; text-transform: uppercase; letter-spacing: -2px; line-height: 0.95; }
+.lead { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-size: 56px; line-height: 1.2; }
+.dark .lead { color: #c9c8bc; }
+.light .lead { color: #4a4944; }
+.body { font-size: 34px; line-height: 1.4; }
+.dark .body { color: #c9c8bc; }
+.light .body { color: #4a4944; }
+.acc { color: #d0312d; }
+
+.big { font-size: 240px; font-weight: 800; letter-spacing: -10px; line-height: 0.85; color: #d0312d; white-space: nowrap; }
+.split { display: flex; gap: 80px; align-items: center; }
+.split-text { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+.rows { display: flex; flex-direction: column; }
+.r { display: flex; gap: 48px; padding: 28px 0; align-items: baseline; border-top: 1px solid #3d3c38; }
+.light .r { border-top: 1px solid #d8d6c8; }
+.r-last { border-bottom: 1px solid #3d3c38; }
+.light .r-last { border-bottom: 1px solid #d8d6c8; }
+.r-head { width: 520px; font-size: 40px; font-weight: 700; text-transform: uppercase; letter-spacing: -1px; }
+.r-num { width: 120px; font-size: 40px; font-weight: 800; color: #d0312d; }
+.r-text { flex: 1; font-size: 32px; line-height: 1.4; }
+.dark .r-text { color: #c9c8bc; }
+.light .r-text { color: #4a4944; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.card { padding: 48px; border-radius: 24px; display: flex; flex-direction: column; gap: 20px; }
+.dark .card { background: #262522; }
+.light .card { background: #efedde; }
+.card-head { font-size: 44px; font-weight: 800; text-transform: uppercase; letter-spacing: -1px; line-height: 1; }
+.card-text { font-size: 32px; line-height: 1.4; }
+.dark .card-text { color: #c9c8bc; }
+.light .card-text { color: #4a4944; }
+
+.micro-table { font-size: 30px; color: #c9c8bc; }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1000px; font-size: 24px; }
+.dark .footer { color: #a9a89d; }
+.light .footer { color: #6b6a60; }
+.red .footer { color: #f6dcd9; }
+.cover-num { position: absolute; right: 128px; bottom: 128px; width: 640px; font-size: 360px; font-weight: 800; letter-spacing: -16px; line-height: 0.8; text-align: right; color: #d0312d; }
+
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+
+
+.rows.tight .r{padding:18px 0;gap:40px}
+.rows.tight .r-num{width:80px;font-size:34px}
+.rows.tight .r-text{font-size:32px;line-height:1.3}
+.red .r-num{color:#1a1a1a}
+.red .r,.red .r-last{border-color:rgba(250,249,235,.35)}
+.red .r-text{color:#faf9eb}
+.red .acc{color:#1a1a1a}
+.take{font-family:'Instrument Serif','Times New Roman',serif;font-style:italic;font-size:48px;line-height:1.2;margin-top:auto}
+.light .take{color:#1a1a1a}
+.cards .card-text{font-size:38px;line-height:1.45}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tile{padding:40px;border-radius:24px;font-size:38px;font-weight:700;line-height:1.2;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+.dark .tile{background:#262522}
+.red .tile{background:rgba(26,26,26,.22)}
+.big3 .tile{font-size:32px;font-weight:500;min-height:300px;justify-content:flex-start}
+.tnum{font-size:80px;font-weight:800;letter-spacing:-3px;line-height:1}
+
+.flow{display:flex;align-items:stretch;gap:20px}
+.step{flex:1;padding:32px;border-radius:24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.dark .step{background:#262522}.light .step{background:#efedde}.red .step{background:rgba(26,26,26,.22)}
+.sh{font-size:34px;font-weight:800;line-height:1.1}
+.ss{font-size:26px;line-height:1.3;opacity:.8}
+.arr{align-self:center;font-size:48px;font-weight:800;color:#d0312d}.red .arr{color:#1a1a1a}
+.gauges{display:flex;gap:160px;justify-content:center}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:16px}
+.glabel{font-size:34px;font-weight:700}
+.cards.c3{grid-template-columns:repeat(3,1fr)}.cards.c3 .card-text{font-size:30px}
+.note{font-size:26px;line-height:1.4;opacity:.75;max-width:1500px}
+.th{font-size:38px;font-weight:800;line-height:1.1}.tg{font-weight:700}
+.big3 .tnum{font-size:64px}.tiles.two{grid-template-columns:repeat(2,1fr)}
+.red .take .acc,.red .bigline .acc,.red .body .acc{color:#1a1a1a}
+.big3.short .tile{min-height:0;padding:32px 40px}
+.red .card{background:rgba(26,26,26,.22)}.red .card-text{color:#faf9eb}
+.tiles.four{grid-template-columns:repeat(4,1fr)}.tiles.four .tile{min-height:110px;font-size:34px}
+.bigline{font-size:96px;font-weight:800;letter-spacing:-3px;line-height:1}
+.r-key{width:420px;font-size:32px;font-weight:800;line-height:1.3}
+.red .body{color:#faf9eb}
+.ss:empty{display:none}.step{min-height:120px}
+.tiles.light6 .tile{font-size:34px;min-height:130px;justify-content:center}.light .tile{background:#efedde}.tsub{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:34px;color:#4a4944}
+.red .lead{color:#faf9eb}
+</style></head><body>
+<div id="stage">
+<section class="dark cover"><p class="eyebrow">PROTOCOL40 · Week 5 · Masterclass</p><h1 class="hero">Held &amp;<br>saboteur</h1><p class="lead" style="max-width:1000px">Twee stemmen. Allebei jij.</p><p class="cover-num">05</p></section>
+<section class="dark"><p class="eyebrow">Herken je dit?</p><h2 class="title-s">Je weet wat je moet doen. En toch…</h2><div class="rows tight rise" style="--i:1"><div class="r"><p class="r-num">01</p><p class="r-text">Je begint vol goede moed en haakt na een paar dagen af.</p></div><div class="r"><p class="r-num">02</p><p class="r-text">Er is een stem die zegt: “Morgen begin je wel.”</p></div><div class="r"><p class="r-num">03</p><p class="r-text">Of: “Wie denk jij wel niet dat je bent?”</p></div><div class="r"><p class="r-num">04</p><p class="r-text">Je doet alles voor een ander, maar niet voor jezelf.</p></div><div class="r r-last"><p class="r-num">05</p><p class="r-text">Eén foutje en je denkt: “Zie je wel, het lukt me toch nooit.”</p></div></div><p class="take rise" style="--i:2">Dat is geen gebrek aan wilskracht. Dat is je <span class="acc">saboteur</span> die praat.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="light"><p class="eyebrow">Twee stemmen</p><h2 class="title-s">In iedereen zit een held en een saboteur</h2><div class="cards  rise" style="--i:1"><div class="card"><p class="card-head"><span class="acc">De held</span></p><p class="card-text">De versie van jou die kiest voor wat belangrijk is. Die durft, doorzet, opstaat na een val en handelt vanuit wie je wil zijn.</p></div><div class="card"><p class="card-head">De saboteur</p><p class="card-text">De stem die je klein houdt. Die twijfelt, uitstelt, vergelijkt, kritiek geeft en je wil laten stoppen voordat het spannend wordt.</p></div></div><p class="take rise" style="--i:2">Hoe ze klinken is voor iedereen anders. Daarom moet je ze <span class="acc">zelf</span> leren kennen.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="red"><p class="eyebrow">Het belangrijkste inzicht</p><h2 class="title-s">Ze zijn allebei jij</h2><p class="body rise" style="--i:1;max-width:1500px">De meeste mensen denken: ik moet mijn held zijn en mijn saboteur verslaan. Alsof die er niet mag zijn.</p><p class="body rise" style="--i:2;max-width:1500px">Maar je saboteur is geen vijand van buitenaf. Hij is een <span class="acc">deel van jou</span>.</p><p class="take rise" style="--i:3">Je hoeft niet te kiezen wie je bent. Je mag kiezen <span class="acc">naar wie je luistert</span>.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="dark"><p class="eyebrow">Psychologie · Internal Family Systems</p><h2 class="title-s">Je bestaat uit delen</h2><p class="body rise" style="--i:1;max-width:1500px">Psycholoog Richard Schwartz ontwikkelde Internal Family Systems (IFS). Het idee: je geest bestaat uit verschillende <span class="acc">delen</span>, elk met een eigen stem en een eigen doel.</p><div class="cards  rise" style="--i:2"><div class="card"><p class="card-head">Beschermers</p><p class="card-text">Delen die je proberen te behoeden voor pijn: door te controleren, uit te stellen, te vermijden of streng te zijn.</p></div><div class="card"><p class="card-head"><span class="acc">Jouw kern</span></p><p class="card-text">Daaronder zit een rustige, nieuwsgierige en compassievolle kern. Van daaruit kun je al je delen zien zonder erdoor overgenomen te worden.</p></div></div><p class="take rise" style="--i:3">Uitgangspunt van IFS: er bestaan <span class="acc">geen slechte delen</span>.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="light"><p class="eyebrow">Waar komt hij vandaan?</p><h2 class="title-s">Je saboteur wil je beschermen</h2><p class="body rise" style="--i:1;max-width:1500px">Een saboteur komt altijd ergens vandaan. Vaak uit een oude angst of onzekerheid, ooit ontstaan om je te beschermen.</p><div class="rows tight rise" style="--i:2"><div class="r"><p class="r-key">Angst om te falen</p><p class="r-text">“Als je het niet probeert, kun je ook niet mislukken.”</p></div><div class="r"><p class="r-key">Angst voor afwijzing</p><p class="r-text">“Pas je aan, val niet op.”</p></div><div class="r"><p class="r-key">Niet goed genoeg</p><p class="r-text">“Het moet perfect, anders telt het niet.”</p></div><div class="r r-last"><p class="r-key">Oude ervaringen</p><p class="r-text">“Vorige keer ging het ook mis.”</p></div></div><p class="take rise" style="--i:3">Zijn bedoeling is goed. Zijn advies <span class="acc">niet altijd</span>.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="dark"><p class="eyebrow">Drie manieren</p><h2 class="title-s">Hoe ga jij om met je saboteur?</h2><div class="cards c3 rise" style="--i:1"><div class="card"><p class="card-head">Negeren</p><p class="card-text">Kop in het zand. Doen alsof hij er niet is.</p></div><div class="card"><p class="card-head">Vechten</p><p class="card-text">Hem wegduwen, jezelf afkraken als hij er toch is.</p></div><div class="card"><p class="card-head"><span class="acc">Erkennen en kiezen</span></p><p class="card-text">Hem horen, begrijpen waar hij vandaan komt en bewust kiezen voor je held.</p></div></div><p class="take rise" style="--i:2">Alleen de derde werkt op de lange termijn.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="light"><p class="eyebrow">Psychologie · Ironic rebound</p><h2 class="title-s">Negeren werkt niet</h2><p class="body rise" style="--i:1;max-width:1500px">Psycholoog Daniel Wegner vroeg mensen om <span class="acc">niet</span> aan een witte beer te denken. Het resultaat: ze dachten er juist vaker aan, vooral nadat ze stopten met onderdrukken.</p><p class="body rise" style="--i:2;max-width:1500px">Gedachten die je wegstopt, komen vaak harder terug. Je saboteur verdwijnt niet als je hem negeert. Hij gaat alleen ongemerkt aan het stuur zitten.</p><p class="take rise" style="--i:3">Wat je niet ziet, <span class="acc">stuurt je toch</span>.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="dark"><p class="eyebrow">Psychologie · ACT</p><h2 class="title-s">Vechten werkt ook niet</h2><p class="body rise" style="--i:1;max-width:1500px">In Acceptance and Commitment Therapy (Steven Hayes) gebruiken ze het beeld van <span class="acc">touwtrekken met een monster</span>. Hoe harder je trekt, hoe meer energie het kost en hoe groter het monster lijkt.</p><p class="body rise" style="--i:2;max-width:1500px">Vecht je tegen je saboteur, dan zie je alleen hem nog. Al je aandacht gaat naar hem. En zo ga je er alsnog naar luisteren.</p><p class="take rise" style="--i:3">Je hoeft niet te winnen. <span class="acc">Laat het touw los</span>.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="red"><p class="eyebrow">Psychologie · Zelfcompassie</p><h2 class="title-s">Wat wel werkt: compassie</h2><p class="body rise" style="--i:1;max-width:1500px">Onderzoeker Kristin Neff beschrijft zelfcompassie als: vriendelijk zijn voor jezelf, erkennen dat iedereen worstelt, en je gevoelens opmerken zonder erin te verdrinken.</p><p class="body rise" style="--i:2;max-width:1500px">In een studie van Breines en Chen (2012) waren mensen die na een fout zelfcompassie oefenden juist <span class="acc">méér gemotiveerd</span> om zich te verbeteren dan mensen die zichzelf afkraakten.</p><p class="take rise" style="--i:3">Compassie is geen zwakte. Het is de basis om te <span class="acc">blijven gaan</span>.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="dark"><p class="eyebrow">Psychologie · Benoemen</p><h2 class="title-s">Geef ze een naam</h2><p class="body rise" style="--i:1;max-width:1500px">Onderzoek van Matthew Lieberman (UCLA) liet zien dat het <span class="acc">benoemen</span> van een gevoel de reactie van het emotionele brein dempt. Ook in ACT leer je afstand nemen: niet “ik ben waardeloos”, maar “ik merk dat ik de gedachte heb dat ik waardeloos ben”.</p><div class="cards  rise" style="--i:2"><div class="card"><p class="card-head"><span class="acc">Jouw held</span></p><p class="card-text">Geef hem een naam. Hoe ziet hij eruit? Wat zegt hij? Hoe voelt het als jij hem bent?</p></div><div class="card"><p class="card-head">Jouw saboteur</p><p class="card-text">Geef hem ook een naam. Wanneer komt hij? Wat zegt hij? Welke angst zit erachter?</p></div></div><p class="take rise" style="--i:3">“Ah, daar is <span class="acc">Kees</span> weer.” Wat je kunt benoemen, hoeft je niet te besturen.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="light"><p class="eyebrow">Inspiratie · Shirzad Chamine</p><h2 class="title-s">Hoe klinkt jouw saboteur?</h2><div class="tiles light6 rise" style="--i:1"><div class="tile"><b>De rechter</b><br><span class="tsub">“Je bent niet goed genoeg.”</span></div><div class="tile"><b>De vermijder</b><br><span class="tsub">“Doe het later maar.”</span></div><div class="tile"><b>De pleaser</b><br><span class="tsub">“Eerst de rest, dan jij.”</span></div><div class="tile"><b>De perfectionist</b><br><span class="tsub">“Als het niet perfect is, telt het niet.”</span></div><div class="tile"><b>De controleur</b><br><span class="tsub">“Als ik het niet regel, gaat het mis.”</span></div><div class="tile"><b>Het slachtoffer</b><br><span class="tsub">“Bij mij lukt het gewoon nooit.”</span></div></div><p class="note rise" style="--i:2">Gebaseerd op de saboteurs uit Positive Intelligence van Shirzad Chamine. Herken je er een, of heeft die van jou een heel eigen stem?</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="dark center"><p class="eyebrow">Het gesprek met je saboteur</p><p class="lead rise" style="--i:1;font-size:72px;color:#faf9eb;max-width:1600px">“Kom maar hier. Lul maar raak.<br>Ik weet waar je vandaan komt, en het is oké dat je er bent.<br>Maar ik ga vandaag niet naar je luisteren.<br><span class="acc">Ik kies voor mijn held.</span>”</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="dark"><p class="eyebrow">Kiezen</p><h2 class="title-s">Je kiest wie je aandacht geeft</h2><p class="body rise" style="--i:1;max-width:1500px">Je saboteur blijft praten. Dat is oké. Het verschil zit in wie er aan het stuur zit.</p><div class="rows tight rise" style="--i:2"><div class="r"><p class="r-num">01</p><p class="r-text">Hoor je saboteur. Benoem hem.</p></div><div class="r"><p class="r-num">02</p><p class="r-text">Erken waar hij vandaan komt.</p></div><div class="r"><p class="r-num">03</p><p class="r-text">Bedank hem. Hij probeert je te beschermen.</p></div><div class="r"><p class="r-num">04</p><p class="r-text">Vraag jezelf af: wat zou mijn held nu doen?</p></div><div class="r r-last"><p class="r-num">05</p><p class="r-text">Doe dat. Ook als het klein is.</p></div></div><p class="take rise" style="--i:3">Wat je herhaalt, wordt sterker. Elke keer dat je naar je held luistert, <span class="acc">wordt die stem luider</span>.</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="red"><p class="eyebrow">Deze week</p><h2 class="title-s">Maak kennis met je held en je saboteur</h2><div class="tiles big3 rise" style="--i:1"><div class="tile"><p class="tnum">01</p><p>Geef je held een naam. Beschrijf hoe hij denkt, praat en handelt.</p></div><div class="tile"><p class="tnum">02</p><p>Geef je saboteur een naam. Wat zegt hij, wanneer komt hij en welke angst zit erachter?</p></div><div class="tile"><p class="tnum">03</p><p>Hoor je hem deze week? Benoem hem, erken hem en kies bewust voor je held.</p></div></div><p class="take rise" style="--i:2">Deel in de community: hoe heet jouw held, en hoe heet jouw saboteur?</p><p class="footer">PROTOCOL40 · Week 5 · Held en saboteur</p></section>
+<section class="dark center"><h2 class="title">Allebei <span class="acc">jij</span></h2><p class="body rise" style="--i:1;max-width:1400px">Je hoeft je saboteur niet te verslaan. Je hoeft hem alleen niet meer te laten rijden.</p><p class="lead rise" style="--i:2;font-size:64px;color:#faf9eb;max-width:1500px">“Ik zie je. Ik snap je.<br>En ik kies voor mijn held.”</p><p class="footer">PROTOCOL<span class="acc">40</span> · 14 t/m 20 december</p></section>
+</div>
+<div id="hud"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage'),hud=document.getElementById('hud');
+let i=0,t;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+ history.replaceState(null,'','#'+(i+1));hud.textContent=(i+1)+' / '+S.length+'   ←  →  ·  F = volledig scherm';
+ document.body.classList.add('show-hud');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('show-hud'),1800);}
+addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(i+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(i-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>go(e.clientX>innerWidth/3?i+1:i-1));
+addEventListener('resize',fit);
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
